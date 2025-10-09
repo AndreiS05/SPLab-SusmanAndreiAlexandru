@@ -11,27 +11,30 @@ public class Book {
 
     public Book(String title) {
         this.title = title;
-        this.tableOfContents = new TableOfContents();
     }
 
-    public void setAuthor(Author author) {
+    public void addAuthor(Author author) {
         this.author = author;
     }
 
-    public Chapter addChapter(String name) {
+    public int addChapter(String name) {
         Chapter chapter = new Chapter(name);
         chapters.add(chapter);
-        return chapter;
+        return chapters.indexOf(chapter);
+    }
+
+    public Chapter getChapter(int index) {
+        return chapters.get(index);
     }
 
     public void print() {
         System.out.println("Book: " + title);
-        if (author != null) {
+        if (author != null)
             author.print();
-        }
-        tableOfContents.print();
-        for (Chapter c : chapters) {
-            c.print();
-        }
+        if (tableOfContents != null)
+            tableOfContents.print();
+        for (Chapter ch : chapters)
+            ch.print();
     }
 }
+

@@ -12,9 +12,9 @@ public class Chapter {
     }
 
     public SubChapter addSubChapter(String name) {
-        SubChapter sc = new SubChapter(name);
-        subChapters.add(sc);
-        return sc;
+        SubChapter subChapter = new SubChapter(name);
+        subChapters.add(subChapter);
+        return subChapter;
     }
 
     public void print() {

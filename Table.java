@@ -1,13 +1,15 @@
 package lab1sp;
 
-public class Table {
+public class Table extends Element {
     private String title;
 
     public Table(String title) {
         this.title = title;
     }
 
+    @Override
     public void print() {
-        System.out.println("    Table: " + title);
+        System.out.println("Table with Title: " + title);
     }
 }
+
