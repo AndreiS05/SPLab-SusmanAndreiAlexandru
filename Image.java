@@ -1,15 +1,17 @@
 package lab1sp;
 
 public class Image extends Element {
-    private String imageName;
+    private String url;
+    private String content;
 
-    public Image(String imageName) {
-        this.imageName = imageName;
+    public Image(String url) {
+        this.url = url;
+        this.content = "Image content for " + url;
     }
 
     @Override
     public void print() {
-        System.out.println("Image with name: " + imageName);
+        System.out.println("Image: " + url);
     }
 }
 

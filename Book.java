@@ -3,38 +3,24 @@ package lab1sp;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Book {
-    private String title;
-    private Author author;
-    private TableOfContents tableOfContents;
-    private List<Chapter> chapters = new ArrayList<>();
+public class Book extends Section {
+    private List<Author> authors = new ArrayList<>();
 
     public Book(String title) {
-        this.title = title;
+        super(title);
     }
 
-    public void addAuthor(Author author) {
-        this.author = author;
+    public void addAuthor(Author a) {
+        authors.add(a);
     }
 
-    public int addChapter(String name) {
-        Chapter chapter = new Chapter(name);
-        chapters.add(chapter);
-        return chapters.indexOf(chapter);
-    }
-
-    public Chapter getChapter(int index) {
-        return chapters.get(index);
-    }
-
+    @Override
     public void print() {
         System.out.println("Book: " + title);
-        if (author != null)
-            author.print();
-        if (tableOfContents != null)
-            tableOfContents.print();
-        for (Chapter ch : chapters)
-            ch.print();
+        for (Author a : authors) {
+            a.print();
+        }
+        super.print();
     }
 }
 

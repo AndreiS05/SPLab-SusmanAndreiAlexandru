@@ -9,7 +9,6 @@ public class Table extends Element {
 
     @Override
     public void print() {
-        System.out.println("Table with Title: " + title);
+        System.out.println("Table: " + title);
     }
 }
-
